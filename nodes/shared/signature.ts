@@ -4,7 +4,7 @@ export const SIGNATURE_TOLERANCE_SECONDS = 300;
 
 export function verifyFlowFormSignature(
 	header: string | undefined,
-	rawBody: string,
+	rawBody: string | Buffer,
 	secret: string,
 	nowSeconds: number = Math.floor(Date.now() / 1000),
 ): boolean {
@@ -21,6 +21,6 @@ export function verifyFlowFormSignature(
 	if (!Number.isInteger(timestamp) || !signature || !/^[0-9a-f]{64}$/i.test(signature)) return false;
 	if (Math.abs(nowSeconds - timestamp) > SIGNATURE_TOLERANCE_SECONDS) return false;
 
-	const expected = createHmac('sha256', secret).update(`${timestamp}.${rawBody}`).digest('hex');
+	const expected = createHmac('sha256', secret).update(`${timestamp}.`).update(rawBody).digest('hex');
 	return timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(signature.toLowerCase(), 'hex'));
 }

@@ -154,10 +154,10 @@ export class FlowFormTrigger implements INodeType {
 		const req = this.getRequestObject();
 		const staticData = this.getWorkflowStaticData('node');
 		const secret = (staticData.secret as string | undefined) ?? '';
-		const rawBody = req.rawBody ? req.rawBody.toString('utf8') : JSON.stringify(req.body ?? {});
 		const header = this.getHeaderData()['x-flowform-signature-256'] as string | undefined;
 
-		if (!verifyFlowFormSignature(header, rawBody, secret)) {
+		// Re-serialising req.body can't reproduce PHP's json_encode bytes, so only the raw body is verifiable.
+		if (!req.rawBody || !verifyFlowFormSignature(header, req.rawBody, secret)) {
 			const res = this.getResponseObject();
 			res.status(401).json({ message: 'Invalid FlowForm signature' });
 			return { noWebhookResponse: true };

@@ -32,3 +32,12 @@ test('rejects missing or malformed headers and empty secrets', () => {
 	assert.strictEqual(verifyFlowFormSignature(`t=${now},v1=nothex`, body, secret, now), false);
 	assert.strictEqual(verifyFlowFormSignature(sign(now), body, '', now), false);
 });
+
+test('verifies the raw body bytes as FlowForm sent them', () => {
+	const phpBody = '{"meta":{"referer":"https:\\/\\/example.com\\/"},"data":{"name":"Jos\\u00e9"}}';
+	assert.strictEqual(verifyFlowFormSignature(sign(now, phpBody), Buffer.from(phpBody), secret, now), true);
+	assert.strictEqual(
+		verifyFlowFormSignature(sign(now, phpBody), JSON.stringify(JSON.parse(phpBody)), secret, now),
+		false,
+	);
+});
