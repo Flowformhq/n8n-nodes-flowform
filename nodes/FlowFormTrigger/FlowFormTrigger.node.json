@@ -1,0 +1,14 @@
+{
+	"node": "n8n-nodes-flowform.flowFormTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/Flowformhq/n8n-nodes-flowform#credentials" }
+		],
+		"primaryDocumentation": [
+			{ "url": "https://github.com/Flowformhq/n8n-nodes-flowform#readme" }
+		]
+	}
+}

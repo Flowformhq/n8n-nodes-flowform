@@ -1,0 +1,55 @@
+{
+	"name": "n8n-nodes-flowform",
+	"version": "0.1.0",
+	"description": "n8n nodes for FlowForm: trigger workflows on new form submissions and read submissions and form schemas",
+	"license": "MIT",
+	"homepage": "https://github.com/Flowformhq/n8n-nodes-flowform#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"flowform",
+		"forms",
+		"webhook"
+	],
+	"author": {
+		"name": "FlowFormHQ",
+		"email": "hello@flowformhq.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Flowformhq/n8n-nodes-flowform.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "n8n-node build && node --test test/signature.test.js",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/FlowFormApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/FlowForm/FlowForm.node.js",
+			"dist/nodes/FlowFormTrigger/FlowFormTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "20.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
